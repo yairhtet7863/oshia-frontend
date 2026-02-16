@@ -1,6 +1,6 @@
 // CONFIGURATION
 // Change this URL to your Render Backend URL when deployed
-// Localhost default: http://localhost:3000
+// Localhost default: https://oshia-backend.onrender.com
 const API_URL = "https://oshia-backend.onrender.com"; 
 // Example for Production: const API_URL = "https://oshia-backend.onrender.com";
 
@@ -267,4 +267,5 @@ function downloadSrt(type) {
     a.download = `oshia_${type}.srt`;
     a.click();
     window.URL.revokeObjectURL(url);
+
 }
