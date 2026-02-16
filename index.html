@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSHIA - AI Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">OSHIA</div>
+        <nav>
+            <button class="nav-btn active" onclick="switchTab('thumbnail')">Thumbnail</button>
+            <button class="nav-btn" onclick="switchTab('text-trans')">Text Translator</button>
+            <button class="nav-btn" onclick="switchTab('srt-trans')">Srt Translator</button>
+            <button class="nav-btn" onclick="switchTab('subtitle')">Subtitle</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <!-- Error/Status Message -->
+        <div id="status-msg" class="status-box hidden"></div>
+
+        <!-- 1. Thumbnail Tool -->
+        <section id="thumbnail-tool" class="tool-section active-tool">
+            <div class="card">
+                <h2>Thumbnail Generator</h2>
+                <div class="controls">
+                    <div class="input-group">
+                        <label>Upload Image</label>
+                        <input type="file" id="thumb-upload" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <label>Overlay Text</label>
+                        <input type="text" id="thumb-text" placeholder="Enter title here...">
+                    </div>
+                    <div class="input-group">
+                        <label>Aspect Ratio</label>
+                        <select id="thumb-ratio">
+                            <option value="16:9">16:9 (YouTube)</option>
+                            <option value="9:16">9:16 (Shorts/TikTok)</option>
+                            <option value="3:4">3:4 (Social)</option>
+                            <option value="1:1">1:1 (Square)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="preview-area">
+                    <canvas id="thumb-canvas"></canvas>
+                </div>
+                <button class="action-btn" onclick="downloadThumbnail()">Download PNG</button>
+            </div>
+        </section>
+
+        <!-- 2. Text Translator -->
+        <section id="text-trans-tool" class="tool-section">
+            <div class="card">
+                <h2>Text Translator</h2>
+                <textarea id="source-text" placeholder="Enter text to translate..."></textarea>
+                
+                <div class="controls-row">
+                    <select id="text-lang">
+                        <option value="English">English</option>
+                        <option value="Korean">Korean</option>
+                        <option value="Japanese">Japanese</option>
+                        <option value="Burmese">Burmese</option>
+                        <option value="Thai">Thai</option>
+                        <option value="Spanish">Spanish</option>
+                    </select>
+                    <button class="action-btn" onclick="translateText()">Translate</button>
+                </div>
+
+                <div class="output-area">
+                    <label>Translation:</label>
+                    <div id="text-output" class="output-box"></div>
+                    <button class="copy-btn" onclick="copyText()">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SRT Translator -->
+        <section id="srt-trans-tool" class="tool-section">
+            <div class="card">
+                <h2>SRT File Translator</h2>
+                <div class="upload-zone">
+                    <input type="file" id="srt-file" accept=".srt">
+                    <p>Upload .srt file</p>
+                </div>
+                
+                <div class="controls-row">
+                    <select id="srt-lang">
+                        <option value="English">English</option>
+                        <option value="Korean">Korean</option>
+                        <option value="Japanese">Japanese</option>
+                        <option value="Burmese">Burmese</option>
+                        <option value="Thai">Thai</option>
+                        <option value="Spanish">Spanish</option>
+                    </select>
+                    <button class="action-btn" onclick="translateSrt()">Translate SRT</button>
+                </div>
+
+                <div id="srt-preview" class="output-box hidden"></div>
+                <button id="srt-dl-btn" class="action-btn hidden" onclick="downloadSrt('translated')">Download Translated SRT</button>
+            </div>
+        </section>
+
+        <!-- 4. Subtitle Tool -->
+        <section id="subtitle-tool" class="tool-section">
+            <div class="card">
+                <h2>Subtitle Improver</h2>
+                <div class="upload-zone">
+                    <input type="file" id="sub-file" accept=".srt">
+                    <p>Upload .srt file</p>
+                </div>
+
+                <div class="controls-row">
+                    <select id="sub-action">
+                        <option value="Fix grammar and punctuation">Fix Grammar</option>
+                        <option value="Make tone more professional">Make Professional</option>
+                        <option value="Summarize subtitles">Summarize (Experimental)</option>
+                    </select>
+                    <button class="action-btn" onclick="processSubtitle()">Improve Subtitle</button>
+                </div>
+
+                <div id="sub-preview" class="output-box hidden"></div>
+                <button id="sub-dl-btn" class="action-btn hidden" onclick="downloadSrt('improved')">Download Improved SRT</button>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div id="loader" class="loader-overlay hidden">
+            <div class="spinner"></div>
+            <p>Processing with AI...</p>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
